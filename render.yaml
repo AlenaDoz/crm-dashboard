@@ -1,0 +1,8 @@
+# Деплой mock API (json-server) на Render: New → Blueprint
+services:
+  - type: web
+    name: crm-dashboard-api
+    runtime: node
+    buildCommand: npm install
+    startCommand: npx json-server db.json -p $PORT -h 0.0.0.0
+    plan: free
