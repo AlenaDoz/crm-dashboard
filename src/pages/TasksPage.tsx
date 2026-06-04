@@ -52,6 +52,7 @@ export function TasksPage() {
         pageSize={query.perPage}
         readOnly={readOnly}
         searchPlaceholder="Поиск по задаче, исполнителю…"
+        mobileFields={['title', 'status', 'dueDate', 'priority']}
         onQueryChange={(patch) => dispatch(setTasksQuery(patch))}
       />
     </RoleGuard>

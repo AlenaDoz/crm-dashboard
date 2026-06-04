@@ -39,7 +39,7 @@ export function LoginPage() {
   return (
     <Box
       sx={{
-        minHeight: '100vh',
+        minHeight: '100dvh',
         display: 'grid',
         gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
         bgcolor: '#0c0e14',
@@ -137,6 +137,10 @@ export function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   fullWidth
+                  autoComplete="email"
+                  slotProps={{
+                    htmlInput: { inputMode: 'email', autoCapitalize: 'none' },
+                  }}
                 />
                 <TextField
                   label="Пароль"
@@ -145,6 +149,7 @@ export function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   fullWidth
+                  autoComplete="current-password"
                 />
                 {error && (
                   <Alert severity="error" onClose={() => dispatch(clearError())}>
@@ -160,21 +165,13 @@ export function LoginPage() {
             <Typography variant="caption" color="text.secondary" sx={{ mt: 3, display: 'block' }}>
               Демо-аккаунты
             </Typography>
-            <Box
-              sx={{
-                mt: 1.5,
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: 1.5,
-                rowGap: 1.5,
-                columnGap: 1.5,
-              }}
-            >
+            <Stack spacing={1} sx={{ mt: 1.5 }}>
               {demoAccounts.map((acc) => (
                 <Button
                   key={acc.email}
                   size="small"
                   variant="outlined"
+                  fullWidth
                   onClick={() => {
                     setEmail(acc.email);
                     setPassword(acc.password);
@@ -183,7 +180,7 @@ export function LoginPage() {
                   {acc.label}
                 </Button>
               ))}
-            </Box>
+            </Stack>
           </CardContent>
         </Card>
       </Box>

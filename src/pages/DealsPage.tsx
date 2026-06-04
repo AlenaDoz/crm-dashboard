@@ -62,6 +62,7 @@ export function DealsPage() {
         pageSize={query.perPage}
         readOnly={readOnly}
         searchPlaceholder="Поиск по названию, этапу…"
+        mobileFields={['title', 'amount', 'stage']}
         onQueryChange={(patch) => dispatch(setDealsQuery(patch))}
       />
     </RoleGuard>

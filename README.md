@@ -70,10 +70,32 @@ git push -u origin main
 
 `vercel.json` уже настроен для React Router (все маршруты → `index.html`).
 
-### Альтернативы фронта
+### Фронт на Netlify
 
-- **Netlify:** build `npm run build`, publish `dist`, env `VITE_API_URL`, redirect `/* /index.html 200`.
-- **Cloudflare Pages:** то же.
+1. Сначала задеплойте API на Render (см. «Шаг A») и скопируйте URL.
+2. https://app.netlify.com → **Add new site** → **Import an existing project** → **GitHub** → репозиторий `crm-dashboard`.
+3. Netlify подхватит `netlify.toml`:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `dist`
+4. **Site configuration → Environment variables** → **Add a variable**:
+   - **Key:** `VITE_API_URL`
+   - **Value:** `https://ваш-api.onrender.com` (без `/` в конце)
+   - Scope: **All** (или только Production)
+5. **Deploy site** (или **Trigger deploy** после добавления переменной).
+6. Сайт будет на `https://случайное-имя.netlify.app`; домен можно сменить в **Domain management**.
+
+Проверка: откройте сайт → войдите демо-аккаунтом. Если пустые таблицы — проверьте `VITE_API_URL` и что API на Render запущен.
+
+**Локальная проверка production-сборки:**
+
+```bash
+VITE_API_URL=https://ваш-api.onrender.com npm run build
+npm run preview
+```
+
+### Другие хостинги фронта
+
+- **Cloudflare Pages:** build `npm run build`, output `dist`, env `VITE_API_URL`, redirect `/* /index.html 200`.
 
 ### CORS
 

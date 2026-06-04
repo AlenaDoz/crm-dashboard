@@ -76,7 +76,7 @@ export function DashboardPage() {
                       sx={{
                         display: 'block',
                         fontWeight: 800,
-                        fontSize: '2rem',
+                        fontSize: { xs: '1.5rem', sm: '1.75rem', md: '2rem' },
                         letterSpacing: '-0.04em',
                         lineHeight: 1.1,
                         mt: 0.25,

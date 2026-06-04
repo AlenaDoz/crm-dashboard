@@ -68,10 +68,22 @@ export const theme = createTheme({
         },
       },
     },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          '@media (pointer: coarse)': { minWidth: 44, minHeight: 44 },
+        },
+      },
+    },
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: { borderRadius: 12, padding: '10px 20px', fontWeight: 650 },
+        root: {
+          borderRadius: 12,
+          padding: '10px 20px',
+          fontWeight: 650,
+          '@media (pointer: coarse)': { minHeight: 44 },
+        },
         contained: {
           '&.MuiButton-containedPrimary': {
             background: `linear-gradient(135deg, ${accent} 0%, ${accentDark} 100%)`,

@@ -43,6 +43,7 @@ export function ClientsPage() {
       <PageHeader
         title="Клиенты"
         subtitle={`${total.toLocaleString('ru-RU')} записей · серверная пагинация, сортировка и виртуализация строк`}
+        subtitleMobile={`${total.toLocaleString('ru-RU')} записей`}
       />
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>
@@ -58,6 +59,7 @@ export function ClientsPage() {
         pageSize={query.perPage}
         readOnly={readOnly}
         searchPlaceholder="Поиск по имени, компании, менеджеру…"
+        mobileFields={['name', 'company', 'status', 'phone']}
         onQueryChange={(patch) => dispatch(setClientsQuery(patch))}
       />
     </RoleGuard>
